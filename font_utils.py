@@ -8,7 +8,6 @@ from fontTools.pens.transformPen import TransformPen
 from PIL import ImageDraw, Image, ImageOps, ImageMath, ImageChops, ImageFont
 import uharfbuzz as hb
 import types
-from matplotlib import font_manager
 params = types.SimpleNamespace()
 import utils, path_utils
 import copy
@@ -289,9 +288,7 @@ def draw_rules(img, g, font): # draw visual beziers with PIL
 
     return img
 
-fontFile = font_manager.findfont(font_manager.FontProperties(family='arial'))
-# print("local gui file loaded :", file)
-arial = ImageFont.truetype(fontFile, 20)
+arial = ImageFont.load_default(20)
 
 def lineLabel(draw, coord, coul, width=2, txt='', vert=None):
     draw.line(coord, coul, width)
